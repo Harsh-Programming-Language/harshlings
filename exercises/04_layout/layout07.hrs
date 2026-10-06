@@ -1,8 +1,8 @@
 // layout07
 //
-// A written `;` at the end of a block discards its value — and an `if`
-// used as a statement must produce `()` in both branches. One arm here
-// returns a `bool` by mistake.
+// A block whose last value is to be discarded ends with a line `()` — and
+// an `if` used as a statement must produce `()`. Its branch here returns a
+// `bool` by mistake.
 //
 // Run `hrs run -- hint layout07` for a hint.
 

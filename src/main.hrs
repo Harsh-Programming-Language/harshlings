@@ -155,8 +155,10 @@ fn needs_std path: &Path -> bool:
 fn attempt_cargo ex: &Exercise -> bool:
     let proj = Path.new "target" <- join "harshlings" <- join "cargo"
     fs.create_dir_all (proj <- join "src") <- unwrap$
-    let manifest = "[package]\nname = \"exercise\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"exercise\"\npath = \"target/hrs/main.rs\"\n\n[dependencies]\nhrs_std = \"0.1\"\n"
+    // Harsh 0.3.0: Cargo.toml keeps Rust's dependencies, Hrs.toml Harsh's.
+    let manifest = "[package]\nname = \"exercise\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"exercise\"\npath = \"target/src/main.rs\"\n"
     fs.write (proj <- join "Cargo.toml") manifest <- unwrap$
+    fs.write (proj <- join "Hrs.toml") "[dependencies]\nhrs_std = \"0.1\"\n" <- unwrap$
     let scratch = proj <- join "src" <- join "main.hrs"
     fs.copy (&ex <- path) (&scratch) <- unwrap$
     let r = Command.new "hrs"
@@ -262,7 +264,9 @@ fn main$:
             match args <- get 1\
                 Some n =>
                     match find_by_name n\
-                        Some ex => do: run_one (&ex);
+                        Some ex =>
+                            run_one (&ex)
+                            ()
                         None => eprintln! "no exercise named {n}"
                 None => eprintln! "usage: hrs run -- run NAME"
         _ => eprintln! "usage: hrs run -- [watch | run NAME | hint NAME | list]"

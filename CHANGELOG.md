@@ -1,5 +1,15 @@
 # Changelog
 
+
+## 0.1.9 — 2026-10-06
+
+- **For Harsh 0.7.0:** the generated Rust is in `target/src/` (it was `target/hrs/`), so the runner, `verify.py` and the runner's own `Cargo.toml` point there. Needs `hrs` 0.7.0 or later.
+
+## 0.1.8 — 2026-10-04
+
+- **For Harsh 0.3.0** (`Hrs.toml`): the matrix exercises, built as a small project by the runner and by `verify.py`, list `hrs_std` in an `Hrs.toml` beside the project's `Cargo.toml`, where Harsh 0.3.0 looks for it -- it refuses `hrs_std` in a `Cargo.toml`. Needs `hrs` 0.3.0 or later.
+- **The runner builds again with Harsh 0.2.0 and later:** one `match` arm in `src/main.hrs` ended with the `;` that 0.2.0 refuses -- `verify.py` never builds the runner, so CI did not see it. Now a `()` line.
+- **For Harsh 0.2.0** (`()` instead of `;`): `layout07` teaches the `()` line -- its comment, its hint and its solution (`if n == 1:` with `ping$` and `()` beneath) -- where it taught the `;` that 0.2.0 refuses.
 ## 0.1.7 — 2026-09-27
 
 - **`matrices05`**: a view is now `a <- view (1..) (1..)`, Julia's `view(a, 2:3, 2:3)` -- Harsh 0.1.37 (`hrs_std` 0.1.3) retired the index form `&a[1.., 1..]`, whose views were undefined behaviour under Miri. Needs `harsh-lang` 0.1.37.

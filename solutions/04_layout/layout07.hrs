@@ -3,5 +3,7 @@ fn ping$ -> bool:
 
 fn main$:
     let n = 1
-    if n == 1: ping$;
+    if n == 1:
+        ping$
+        ()
     println! "done"

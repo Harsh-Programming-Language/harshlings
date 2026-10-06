@@ -17,7 +17,9 @@ def run_cargo(path):
     os.makedirs(os.path.join(CARGO, "src"), exist_ok=True)
     open(os.path.join(CARGO, "Cargo.toml"), "w").write(
         '[package]\nname = "exercise"\nversion = "0.1.0"\nedition = "2021"\n\n'
-        '[[bin]]\nname = "exercise"\npath = "target/hrs/main.rs"\n\n[dependencies]\nhrs_std = "0.1"\n')
+        '[[bin]]\nname = "exercise"\npath = "target/src/main.rs"\n')
+    # Harsh 0.3.0: Harsh's dependencies are in Hrs.toml, beside Cargo.toml.
+    open(os.path.join(CARGO, "Hrs.toml"), "w").write('[dependencies]\nhrs_std = "0.1"\n')
     shutil.copy(path, os.path.join(CARGO, "src", "main.hrs"))
     r = subprocess.run(["hrs", "build", "--quiet"], cwd=CARGO, capture_output=True, text=True)
     if r.returncode != 0:
