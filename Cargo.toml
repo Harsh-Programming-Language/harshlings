@@ -1,10 +1,10 @@
 [package]
 name = "harshlings"
-version = "0.1.9"
+version = "0.1.11"
 edition = "2021"
 description = "Small exercises to get you used to reading and writing Harsh"
 license = "MPL-2.0"
 
 [[bin]]
 name = "harshlings"
-path = "target/src/main.rs"
+path = "src/main.rs"

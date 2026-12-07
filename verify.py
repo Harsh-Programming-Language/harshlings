@@ -17,7 +17,7 @@ def run_cargo(path):
     os.makedirs(os.path.join(CARGO, "src"), exist_ok=True)
     open(os.path.join(CARGO, "Cargo.toml"), "w").write(
         '[package]\nname = "exercise"\nversion = "0.1.0"\nedition = "2021"\n\n'
-        '[[bin]]\nname = "exercise"\npath = "target/src/main.rs"\n')
+        '[[bin]]\nname = "exercise"\npath = "src/main.rs"\n')
     # Harsh 0.3.0: Harsh's dependencies are in Hrs.toml, beside Cargo.toml.
     open(os.path.join(CARGO, "Hrs.toml"), "w").write('[dependencies]\nhrs_std = "0.1"\n')
     shutil.copy(path, os.path.join(CARGO, "src", "main.hrs"))
@@ -25,7 +25,7 @@ def run_cargo(path):
     if r.returncode != 0:
         return ("compile" if "error[E" in r.stdout + r.stderr else "transpile"), r.stdout + r.stderr
     try:
-        r = subprocess.run([os.path.join(CARGO, "target", "debug", "exercise")], capture_output=True, text=True, timeout=10)
+        r = subprocess.run([os.path.join(CARGO, "export", "target", "debug", "exercise")], capture_output=True, text=True, timeout=10)
     except subprocess.TimeoutExpired:
         return "hang", "did not finish in 10 seconds"
     if r.returncode != 0:

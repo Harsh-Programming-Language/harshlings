@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11 — 2026-12-03
+
+- **For Harsh 0.12.0:** a `&` tight against its name with a space before it is one argument, `length &s`, so the hints of `ownership02` and `rc01` no longer say a reference argument must be isolated. The exercises and solutions are unchanged and run under 0.12.0, as under 0.9.0 and later.
+
+## 0.1.10 — 2026-10-14
+
+- **For Harsh 0.9.0:** `hrs` writes the Rust project to `export/` -- `src/` transpiled, the rest mirrored, cargo's `target/` inside it -- so a manifest's targets say `src/main.rs`, read there. The runner's own `Cargo.toml`, the small project it builds for the matrix exercises, and `verify.py` (which runs that project's program from `export/target/`) follow. Needs `hrs` 0.9.0 or later.
 
 ## 0.1.9 — 2026-10-06
 

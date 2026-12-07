@@ -156,7 +156,7 @@ fn attempt_cargo ex: &Exercise -> bool:
     let proj = Path.new "target" <- join "harshlings" <- join "cargo"
     fs.create_dir_all (proj <- join "src") <- unwrap$
     // Harsh 0.3.0: Cargo.toml keeps Rust's dependencies, Hrs.toml Harsh's.
-    let manifest = "[package]\nname = \"exercise\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"exercise\"\npath = \"target/src/main.rs\"\n"
+    let manifest = "[package]\nname = \"exercise\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[[bin]]\nname = \"exercise\"\npath = \"src/main.rs\"\n"
     fs.write (proj <- join "Cargo.toml") manifest <- unwrap$
     fs.write (proj <- join "Hrs.toml") "[dependencies]\nhrs_std = \"0.1\"\n" <- unwrap$
     let scratch = proj <- join "src" <- join "main.hrs"
